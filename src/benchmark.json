@@ -1,0 +1,40 @@
+{
+  "about": "Numbers from our own test on a real PC. A number that is not measured must be marked with estimated, for example \"estimated\": [\"windows\"]. null = not tested yet. A new game: add a line to games, its icon goes into brands.json. lows and method can be left out. about: shows ~ in front of the number. cpu: [1, 4] means that it goes up and down between 1 and 4.",
+  "pc": "AMD Ryzen 7 5700X3D, NVIDIA RTX 4060, 32 GB DDR4-3200, 1 TB SSD",
+  "note": "Tested on a real PC by the owner of Raspberry X.",
+  "result": "RX OS was more stable in Fortnite.",
+  "games": [
+    {
+      "icon": "fortnite",
+      "name": "Fortnite",
+      "text": "Battle Royale, Performance Mode, 1080p Low",
+      "windows": 428,
+      "raspberry": 451,
+      "lows": {
+        "raspberry": {
+          "1% Low": 246,
+          "0.2% Low": 179
+        },
+        "windows": {
+          "1% Low": 226,
+          "0.2% Low": 163
+        }
+      },
+      "method": [
+        "Fortnite: both systems on this PC, on the same day, with the same driver and the same settings. 3 games of 180 seconds each, recorded with CapFrameX."
+      ]
+    }
+  ],
+  "ram": {
+    "size": 32,
+    "windows": 4.2,
+    "raspberry": 1.3,
+    "about": [
+      "raspberry"
+    ]
+  },
+  "cpu": {
+    "windows": [1, 4],
+    "raspberry": 0
+  }
+}

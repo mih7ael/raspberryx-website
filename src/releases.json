@@ -1,0 +1,9 @@
+{
+  "raspberry-x-os": {
+    "version": "v1.0.0"
+  },
+  "raspberry-x-launcher": {
+    "version": "v1.0.0",
+    "setup": "https://github.com/mih7ael/raspberry-x-launcher/releases/download/v1.0.0/Raspberry.X.Launcher_1.0.0_x64-setup.exe"
+  }
+}

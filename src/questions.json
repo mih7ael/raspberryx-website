@@ -1,0 +1,31 @@
+[
+  {
+    "question": "Can I use it on the Windows I have now?",
+    "short": "Only to make the USB stick.",
+    "more": "The tweaks work on Raspberry X OS alone, because they are made for a fresh installation."
+  },
+  {
+    "question": "Do my games still work?",
+    "short": "We cannot promise it for every game.",
+    "more": "Xbox sign-in, Secure Boot and TPM stay as they are, but each anti-cheat makes its own rules."
+  },
+  {
+    "question": "Is Defender still on?",
+    "short": "Yes, once you turn its switches on again after the setup.",
+    "more": "You only turn them off while the tweaks are applied.",
+    "link": [
+      "Read about security",
+      "/docs/os/app/security/"
+    ]
+  },
+  {
+    "question": "Do I get more FPS?",
+    "short": "It depends on your PC.",
+    "more": "There are fewer programs in the background, which helps weak PCs the most. We do not promise a number."
+  },
+  {
+    "question": "Can I go back to a normal Windows?",
+    "short": "Yes.",
+    "more": "Make a stick with the original Windows 11 from Microsoft and install it. Back up your files first."
+  }
+]

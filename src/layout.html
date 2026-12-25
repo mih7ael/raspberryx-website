@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-root="{{root}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+{{search-meta}}<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="https://raspberryx.net/{{path}}">
+<meta property="og:site_name" content="Raspberry X">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="https://raspberryx.net/{{path}}">
+<meta property="og:image" content="https://raspberryx.net/img/{{og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{title}}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020102">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+{{css}}
+{{ld}}
+<script>document.documentElement.classList.add('js');if(!('PageRevealEvent' in window))document.documentElement.classList.add('simple-turn')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top{{top-class}}"><div class="wrap">
+<a class="home" href="/"><img src="/img/mark.svg" alt="Raspberry X, home" width="31" height="26"></a>
+<nav class="names-row" aria-label="Main">
+<a href="/"{{nav-os}}>OS</a>
+<a href="/launcher/"{{nav-launcher}}>Launcher</a>
+<a href="/docs/"{{nav-docs}}>Documentation</a>
+<a href="/docs/os/faq/"{{nav-faq}}>FAQ</a>
+<a href="/support/"{{nav-support}}>Support us</a>
+</nav>
+{{top-search}}
+<ul class="follow">
+<li><a href="https://github.com/mih7ael" aria-label="GitHub" title="GitHub">{{icon:github}}</a></li>
+<li><a href="https://discord.gg/DSuF6XgXMG" aria-label="Discord" title="Discord">{{icon:discord}}</a></li>
+<li class="extra"><a href="https://x.com/RaspberryX7" aria-label="X" title="X">{{icon:x_social}}</a></li>
+<li class="extra"><a href="https://www.tiktok.com/@raspberryxstudios" aria-label="TikTok" title="TikTok">{{icon:tiktok}}</a></li>
+</ul>
+<details class="menu"><summary aria-label="Menu">{{icon:menu}}</summary><nav aria-label="Menu">
+<a href="/"{{nav-os}}>{{icon:windows}}OS</a>{{menu-os}}
+<a href="/launcher/"{{nav-launcher}}>{{icon:gamepad}}Launcher</a>{{menu-launcher}}
+<a href="/docs/"{{nav-docs}}>{{icon:book}}Documentation</a>
+<a href="/docs/os/faq/"{{nav-faq}}>{{icon:question}}FAQ</a>
+<a href="/support/"{{nav-support}}>{{icon:heart}}Support us</a>
+</nav></details>
+</div>{{parts}}</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="foot">
+<div class="strip" aria-hidden="true"><img src="/img/strip.svg" alt="" width="1920" height="220" fetchpriority="low" decoding="async"></div>
+<div class="wrap">
+<div class="foot-row">
+<ul class="foot-links"><li><a href="/">Raspberry X OS</a></li><li><a href="/launcher/">Launcher</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/os/faq/">FAQ</a></li><li><a href="/docs/os/troubleshooting/">Fix a problem</a></li><li><a href="/support/">Support us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul>
+<ul class="follow"><li><a href="https://github.com/mih7ael" aria-label="GitHub" title="GitHub">{{icon:github}}</a></li><li><a href="https://discord.gg/DSuF6XgXMG" aria-label="Discord" title="Discord">{{icon:discord}}</a></li><li><a href="https://x.com/RaspberryX7" aria-label="X" title="X">{{icon:x_social}}</a></li><li><a href="https://www.tiktok.com/@raspberryxstudios" aria-label="TikTok" title="TikTok">{{icon:tiktok}}</a></li></ul>
+</div>
+<div class="fine"><p>© 2026 Raspberry X. Free and open source under <a href="https://github.com/mih7ael/raspberry-x-os/blob/main/LICENSE">GPL-3.0</a>.</p>
+<p>Not connected to Microsoft or the Raspberry Pi Foundation. Game names and artwork belong to their owners.</p>
+<p>No cookies and no tracking. The start page and the launcher page ask GitHub for the latest version.</p>
+<p class="by">Website created by <a href="https://duoarsstudio.com">Duoars Studio</a></p></div>
+</div></footer>
+<a class="totop" href="#top" aria-label="Back to the top">{{icon:up}}</a>
+<script src="/js/site.js" defer></script>
+{{js}}
+</body>
+</html>
