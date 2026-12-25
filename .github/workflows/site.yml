@@ -1,0 +1,74 @@
+# Builds the website and puts it online: on GitHub Pages, or at hosttech.
+# For hosttech, set this under Settings > Secrets and variables > Actions:
+#   the variable HOSTING with the value hosttech, and the secrets HOSTTECH_SERVER, HOSTTECH_USER and HOSTTECH_PASSWORD
+# It runs when something in this repository changes, and once an hour it looks at raspberry-x-os and raspberry-x-launcher:
+# new docs, a new docs/raspberry-x.json or a new release. The build reads all of it from GitHub. If nothing changed, nothing happens.
+# If something is wrong (a broken link, a wrong count), it stops and the old website stays online.
+name: Website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.save.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save what is new
+        id: save
+        run: |
+          git add src/sources.json src/releases.json
+          if git diff --cached --quiet; then
+            [ "$GITHUB_EVENT_NAME" = schedule ] || echo "deploy=yes" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "New docs, data or version of Raspberry X"
+            git push
+            echo "deploy=yes" >> "$GITHUB_OUTPUT"
+          fi
+      # Pictures and videos first, and only the ones with another size. Then all pages. Nothing on the server is deleted.
+      - name: Upload to hosttech
+        if: steps.save.outputs.deploy == 'yes' && vars.HOSTING == 'hosttech'
+        env:
+          SERVER: ${{ secrets.HOSTTECH_SERVER }}
+          LFTP_PASSWORD: ${{ secrets.HOSTTECH_PASSWORD }}
+          LOGIN: ${{ secrets.HOSTTECH_USER }}
+          FOLDER: ${{ vars.HOSTTECH_FOLDER || '/httpdocs' }}
+        run: |
+          [ -n "$SERVER" ] && [ -n "$LOGIN" ] && [ -n "$LFTP_PASSWORD" ] || { echo "::error::The three HOSTTECH secrets are missing"; exit 1; }
+          sudo apt-get install -y -qq lftp > /dev/null
+          bash tools/upload.sh
+      - name: Hand over to GitHub Pages
+        if: steps.save.outputs.deploy == 'yes' && vars.HOSTING != 'hosttech'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  pages:
+    needs: build
+    if: needs.build.outputs.deploy == 'yes' && vars.HOSTING != 'hosttech'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
