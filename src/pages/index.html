@@ -1,0 +1,88 @@
+<!--{"path":"","title":"Raspberry X OS: debloated Windows 11 for gaming","description":"Raspberry X OS is a free, open source and debloated Windows 11 for gaming. Less in the background, less tracking, and you can look up every change.","nav":"os","og":"og-os.jpg","css":"pages","js":"universe","parts":[["download","Download"],["why","Why RX OS"],["universe","Universe"],["install","How to install"],["profiles","Profiles"],["benchmark","Benchmark"],["questions","Questions"]]}-->
+<section class="hero" id="download">
+{{hills}}
+<div class="wrap">
+<div class="hero-text">
+<img class="hero-logo" src="/img/logo-os.svg" alt="Raspberry X OS" width="155" height="92">
+<h1><span>A clean Windows&nbsp;11.</span> <span>Made for gaming.</span></h1>
+<p class="lead">Raspberry X OS is a debloated Windows 11, free and open source. It has less in the background, less tracking and fewer apps you never asked for.</p>
+<p class="latest"><span data-latest="raspberry-x-os">The latest version is <b>{{v-os}}</b></span></p>
+<div class="row">
+<a class="btn btn-main on-pc" href="https://github.com/mih7ael/raspberry-x-os/releases/latest/download/RaspberryX-Manager.exe"><span>Download Raspberry X Manager</span>{{icon:download|i-download}}</a>
+<button class="btn btn-main on-phone" type="button" data-share="https://raspberryx.net/">{{icon:link}}<span>Send the link to my PC</span></button>
+<a class="btn btn-second" href="https://github.com/mih7ael/raspberry-x-os">{{icon:github|i-brand}}<span>Source Code</span></a>
+</div>
+<p class="muted small">The install deletes everything on the drive you choose. We do not activate Windows. <a href="/docs/os/install/before-you-start/">Read this before you start</a></p>
+<p class="muted small">Windows can show a warning, because the app is not signed. <a href="/docs/os/troubleshooting/#create-the-iso">See what to click</a></p>
+</div>
+{{video:manager-tour|A tour of Raspberry X Manager: home, profiles, tweaks, customization, system, network, apps, privacy, updates, creating an ISO and about|small}}
+</div>
+<div class="hero-end"></div>
+</section>
+<section class="section" id="why"><div class="wrap">
+<div class="split"><h2 class="dim">F**k Windows &amp; other OS.</h2>
+<p class="lead">Windows keeps getting more ads, more tracking and more apps nobody asked for. Raspberry X OS gives you your PC back: clean, private and yours. You can look up <a href="#space-title">every single change</a> before you install it, and you decide what stays.</p></div>
+<div class="pick"><h2>Choose <img src="/img/logo-os.svg" alt="Raspberry X OS" width="155" height="92"></h2>
+<p class="lead"><b>Your PC. Your choices.</b> Raspberry X Manager has switches that you do not find in the Windows Settings. Flip one and watch the desktop.</p></div>
+{{choose}}
+<p class="mid under"><a class="btn btn-second btn-small" href="/docs/os/catalog/settings/"><span>Explore all settings</span>{{icon:arrow|go}}</a></p>
+<div class="three">
+<div>{{art:rocket}}<h3>Performance</h3><p>Fewer programs and less tracking run behind your back, and the power plan fits your hardware. What your PC can do belongs to your game.</p></div>
+<div>{{art:jars}}<h3>Usability</h3><p>Windows stops trying to sell you things. The apps you never wanted are gone, the annoying defaults are fixed, and one app replaces the Windows Settings.</p></div>
+<div>{{art:dome}}<h3>Privacy</h3><p>We switch off the tracking that Windows lets us switch off: no ad ID, no Recall and less data for Microsoft. What you do on your PC is your business.</p></div>
+</div>
+</div></section>
+<div class="wrap"><div class="leafline">{{leaf}}</div></div>
+<section class="space" id="universe" aria-labelledby="space-title">
+<div class="wrap head mid"><h2 id="space-title">The berry universe</h2>
+<p class="lead">{{n-all}} berries, and each one is a part of Raspberry X. Tap it or point at it, and it tells you what it does.</p></div>
+{{universe}}
+</section>
+<section class="section" id="install"><div class="wrap">
+<div class="head"><h2>How to install</h2></div>
+<ol class="steps">
+<li><span class="dot">{{icon:usb}}</span><h3>Make your USB stick</h3><div><p>Open Raspberry X Manager on the Windows you have now. It shows you how to get Windows 11 from Microsoft, asks a few questions and writes the stick.</p><p>This changes nothing on your PC.</p></div></li>
+<li><span class="dot">{{icon:windows}}</span><h3>Install Windows</h3><div><p>Back up your files. Start the PC from the stick and choose the drive for Windows. Everything on that drive is deleted.</p></div></li>
+<li><span class="dot">{{icon:rocket}}</span><h3>Let the first setup finish</h3><div><p>The app opens by itself. It installs the Windows updates, suggests a profile for your PC and applies the tweaks. After a restart your PC is ready.</p></div></li>
+</ol>
+<div class="row" style="margin-top:32px"><a class="btn btn-second" href="https://youtu.be/3MSkb7v6pfs"><span>Watch the video</span>{{icon:playBalls|go}}</a><a class="btn btn-second" href="/docs/os/install/before-you-start/"><span>Read the full guide</span>{{icon:arrow|go}}</a></div>
+</div></section>
+
+<section class="get" id="profiles">
+{{hills}}
+<div class="wrap">
+<div class="head mid"><h2>A profile for your PC</h2><p class="lead">The app looks at your hardware and suggests one. You can choose another.</p></div>
+<div class="plans-box"><table class="plans"><thead><tr><td></td><th scope="col">{{icon:feather}}Low-end</th><th scope="col">{{icon:balance}}Balanced</th><th scope="col">{{icon:zap}}High-end</th></tr></thead><tbody>
+<tr><th scope="row">Made for</th><td>Under 8 GB RAM, fewer than 4 threads, or a hard disk</td><td>All other PCs</td><td>16 GB RAM, 8 threads and an SSD, or more</td></tr>
+<tr><th scope="row">Power plan</th><td>Raspberry X Low</td><td>Raspberry X Balanced</td><td>Raspberry X Ultimate</td></tr>
+<tr><th scope="row">Good to know</th><td>Less background work on slow drives</td><td>Rests when there is nothing to do</td><td>Uses more power, and the PC gets warmer</td></tr>
+</tbody></table></div>
+<p class="mid under"><a class="btn btn-second btn-small" href="/docs/os/app/profiles/"><span>Compare the profiles</span>{{icon:arrow|go}}</a></p>
+</div></section>
+
+<section class="section" id="benchmark"><div class="wrap">
+<div class="head mid"><h2>Benchmark</h2>
+<p class="lead">RX OS against Normal Windows, tested by us on a real PC.</p></div>
+{{benchmark}}
+</div></section>
+<section class="section"><div class="wrap opened">
+{{art:mark}}
+<div class="txt"><h2><span>Open source,</span> <span>under GPL-3.0</span></h2>
+<p class="lead">The whole app and every tweak are on GitHub. You can read the code, change it and build it yourself.</p>
+<div class="made"><span class="made-logo">{{icon:claude}}</span><p><b>Made with Claude</b>We make Raspberry X together with Claude, the AI from Anthropic. It wrote a big part of the app and the tweaks.</p></div>
+<div class="row"><a class="btn btn-second" href="https://github.com/mih7ael/raspberry-x-os">{{icon:github|i-brand}}<span>Source Code</span></a><a class="btn btn-second" href="/docs/os/building/"><span>Build it yourself</span>{{icon:arrow|go}}</a></div></div>
+</div></section>
+<div class="wrap"><div class="leafline">{{leaf}}</div></div>
+<section class="section faq-part" id="questions"><div class="wrap">
+<div class="head mid"><h2 id="faq-title">Questions people ask</h2></div>
+{{art:plant}}
+<fieldset class="patch" aria-labelledby="faq-title">{{questions}}
+<div class="soil" aria-hidden="true"></div></fieldset>
+<p class="mid"><a class="btn btn-second btn-small" href="/docs/os/faq/"><span>See all questions</span>{{icon:arrow|go}}</a></p>
+</div></section>
+<section class="section camp"><div class="wrap">
+<div class="head mid"><h2>Come and join us</h2>
+<p class="lead">Ask questions, share ideas and tell us about bugs on Discord. New videos are on TikTok and X.</p>
+<div class="row"><a class="btn btn-main" href="https://discord.gg/DSuF6XgXMG">{{icon:discord|i-brand}}<span>Join Discord</span></a><a class="btn btn-second" href="https://www.tiktok.com/@raspberryxstudios">{{icon:tiktok|i-brand}}<span>Follow us on TikTok</span></a><a class="btn btn-second" href="https://x.com/RaspberryX7">{{icon:x_social|i-brand}}<span>Follow us on X</span></a></div></div>
+{{art:jam}}
+</div></section>
