@@ -1,0 +1,13 @@
+{
+  "name": "raspberryx-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --relative"
+  },
+  "devDependencies": {
+    "marked": "^18.4.4",
+    "qrcode-generator": "^2.0.4"
+  }
+}
