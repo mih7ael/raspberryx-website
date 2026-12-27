@@ -54,6 +54,36 @@ const box = document.querySelector('.search');
 box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hits.hidden = true; input.focus(); } });
 document.addEventListener('click', (e) => { if (!box.contains(e.target) || e.target.closest('.hits a')) hits.hidden = true; });
 
+// The menu and its groups open and close softly. The page gets its new layout only once.
+// During the movement everything below just slides, so it also runs well on slow phones.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let now = null; // the menu that moves at the moment
+  for (const menu of document.querySelectorAll('.side, .side .group')) menu.querySelector(':scope > summary').addEventListener('click', (e) => {
+    e.preventDefault();
+    let from = null;
+    if (now?.menu === menu) { from = now.hidden(); now.stop(); } else now?.finish();
+    const opens = !menu.open || menu.classList.contains('is-closing'), chain = [];
+    for (let el = menu; el && !el.matches('.docs'); el = el.parentElement) chain.push(el);
+    menu.open = false; const small = chain.map((el) => el.offsetHeight);
+    menu.open = true; const size = menu.offsetHeight - small[0];
+    menu.classList.toggle('is-closing', !opens);
+    const start = from ?? (opens ? size : 0), end = opens ? 0 : size;
+    const time = { duration: Math.min(320, 200 + size * 0.25), easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'both' }, moves = [];
+    // Every part that got taller is cut off at the bottom, and everything after it slides.
+    for (const [i, el] of chain.entries()) {
+      if (i && el.offsetHeight === small[i]) break; // this one has a fixed height and scrolls inside
+      moves.push(el.animate({ clipPath: [`inset(0 0 ${start}px)`, `inset(0 0 ${end}px)`] }, time));
+      for (let next = el.nextElementSibling; next; next = next.nextElementSibling) moves.push(next.animate({ transform: [`translateY(${-start}px)`, `translateY(${-end}px)`] }, time));
+    }
+    const mine = now = {
+      menu, hidden: () => start + (end - start) * (moves[0].effect.getComputedTiming().progress ?? 1),
+      stop: () => { now = null; moves.forEach((m) => m.cancel()); },
+      finish: () => { menu.open = opens; menu.classList.remove('is-closing'); mine.stop(); },
+    };
+    moves[0].onfinish = () => { if (now === mine) mine.finish(); };
+  });
+}
+
 for (const pre of document.querySelectorAll('.doc pre')) {
   const wrap = document.createElement('div'), button = document.createElement('button');
   wrap.className = 'copy';

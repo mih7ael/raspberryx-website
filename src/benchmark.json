@@ -1,8 +1,9 @@
 {
-  "about": "Numbers from our own test on a real PC. A number that is not measured must be marked with estimated, for example \"estimated\": [\"windows\"]. null = not tested yet. A new game: add a line to games, its icon goes into brands.json. lows and method can be left out. about: shows ~ in front of the number. cpu: [1, 4] means that it goes up and down between 1 and 4.",
+  "about": "Numbers from our own test on a real PC. A number that is not measured must be marked with estimated, for example \"estimated\": [\"windows\"]. null = not tested yet. A new game: add a line to games, its icon goes into brands.json. lows can be left out. method: one line for all games. about: shows ~ in front of the number. cpu: [1, 4] means that it goes up and down between 1 and 4.",
   "pc": "AMD Ryzen 7 5700X3D, NVIDIA RTX 4060, 32 GB DDR4-3200, 1 TB SSD",
   "note": "Tested on a real PC by the owner of Raspberry X.",
-  "result": "RX OS was more stable in Fortnite.",
+  "method": "Same driver and same settings on both systems. Recorded 3 times in each game with CapFrameX: Fortnite 180 seconds each, Valorant 100 seconds each.",
+  "result": "RX OS was more stable in both games.",
   "games": [
     {
       "icon": "fortnite",
@@ -19,10 +20,24 @@
           "1% Low": 226,
           "0.2% Low": 163
         }
-      },
-      "method": [
-        "Fortnite: both systems on this PC, on the same day, with the same driver and the same settings. 3 games of 180 seconds each, recorded with CapFrameX."
-      ]
+      }
+    },
+    {
+      "icon": "valorant",
+      "name": "Valorant",
+      "text": "Custom game on the map Split, 1080p Low",
+      "windows": 819,
+      "raspberry": 876,
+      "lows": {
+        "raspberry": {
+          "1% Low": 589,
+          "0.2% Low": 527
+        },
+        "windows": {
+          "1% Low": 542,
+          "0.2% Low": 473
+        }
+      }
     }
   ],
   "ram": {

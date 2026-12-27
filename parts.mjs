@@ -166,5 +166,5 @@ ${chooser}
 ${card('ram-part', 'RAM after the start', ram, ' GB', slide, `More memory stays free for your games. This PC has ${ram.size} GB.`)}
 ${card('cpu-part rest', 'CPU while you do nothing', cpu, '%', gears, `One gear is 1% of the processor. ${Array.isArray(cpu.windows) ? 'On Normal Windows it goes up and down all the time, on' : 'On'} RX OS it can rest.`)}
 </div>
-<p class="lab-note"><b>${esc(bench.note)}</b> ${esc(bench.pc)}.${[...games, ram, cpu].some((x) => x.raspberry === null) ? ' More tests of RX OS come next.' : ''}${games.flatMap((g) => g.method ?? []).map((line) => `<br>${esc(line)}`).join('')}</p>${more ? `<p class="mid lab-more"><a class="btn btn-second" href="${more}"><span>See the full Benchmark</span>${icon('arrow', 'go')}</a></p>` : ''}</div>`;
+<p class="lab-note"><b>${esc(bench.note)}</b> ${esc(bench.pc)}.${[...games, ram, cpu].some((x) => x.raspberry === null) ? ' More tests of RX OS come next.' : ''}${bench.method ? `<br>${esc(bench.method)}` : ''}</p>${more ? `<p class="mid lab-more"><a class="btn btn-second" href="${more}"><span>See the full Benchmark</span>${icon('arrow', 'go')}</a></p>` : ''}</div>`;
 };

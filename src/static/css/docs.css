@@ -15,8 +15,8 @@
 .side [aria-current], .group:has([aria-current]) > summary { color: var(--text); }
 .side .one[aria-current] { background: var(--surface-2); }
 .side .one[aria-current] .icon, .group:has([aria-current]) > summary .icon:first-child { color: var(--accent-text); }
-.side .turn-icon { margin-left: auto; width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
-.group[open] > summary .turn-icon { transform: rotate(90deg); }
+.side .turn-icon { margin-left: auto; width: 16px; height: 16px; transition: transform 300ms var(--ease-out); }
+.group[open]:not(.is-closing) > summary .turn-icon { transform: rotate(90deg); }
 .group > div { margin: 2px 0 10px 18px; padding-left: 10px; border-left: 1px solid var(--border-strong); }
 .group > div a { position: relative; display: block; padding: 7px 10px; border-radius: var(--r); color: var(--text-2); line-height: 1.4; text-decoration: none; transition: color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .group > div a:hover { color: var(--text); background: var(--hover); }
@@ -133,7 +133,7 @@ html:not(.js) .search { display: none; }
   .side::details-content { height: auto; }
   .side > summary { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 0 var(--pad); font-weight: 600; }
   .side > summary .icon { width: 18px; height: 18px; }
-  .side[open] > summary > .turn-icon { transform: rotate(180deg); }
+  .side[open]:not(.is-closing) > summary > .turn-icon { transform: rotate(180deg); }
   .side .one, .group > summary, .group > div a { min-height: 44px; }
   .group > div a { padding-block: 10px; }
 }

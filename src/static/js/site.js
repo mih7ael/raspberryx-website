@@ -163,12 +163,40 @@ if (games) { // only there with two or more games
   let at = 0;
   const mark = (i) => { at = (i + options.length) % options.length; options.forEach((o, n) => o.classList.toggle('is-at', n === at)); list.setAttribute('aria-activedescendant', options[at].id); };
   const open = (yes, back) => { list.hidden = !yes; button.setAttribute('aria-expanded', yes); if (yes) { mark(options.findIndex((o) => o.ariaSelected === 'true' || o.getAttribute('aria-selected') === 'true')); list.focus({ preventScroll: true }); } else if (back) button.focus({ preventScroll: true }); };
+  const panels = all('.races > div');
+  // The bars do not start again: they move from the numbers of the last game to the numbers of the new one.
+  const showGame = (n) => {
+    const old = panels.find((x) => !x.hidden), next = panels[n]; if (old === next) return;
+    const read = (el) => parseInt(el.textContent, 10), parts = (x) => ({ bars: all('.bar i', x), numbers: all('.bar b, .gain b', x) });
+    const from = parts(old), to = parts(next);
+    const lengths = from.bars.map((b) => (b.offsetWidth / b.parentElement.offsetWidth) * 100), before = from.numbers.map(read);
+    all('.race-row', next).forEach((row) => row.classList.add('is-in'));
+    panels.forEach((x) => { x.hidden = x !== next; });
+    if (calm) return;
+    const move = { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.1, 1)' }, fade = [{ opacity: 0 }, { opacity: 1 }];
+    to.bars.forEach((b, i) => b.animate([{ width: `${lengths[i] ?? 0}%` }, { width: b.style.getPropertyValue('--v') }], move));
+    next.querySelector('.race-axis').animate(fade, 400);
+    next.firstElementChild.animate(fade, { duration: 400, pseudoElement: '::before' });
+    for (const x of [document.querySelector('.game-text'), button.querySelector('.icon'), document.getElementById('game-name')]) x.animate(fade, 300);
+    for (const b of to.numbers) b.end ??= b.firstChild.data;
+    const clock = to.bars[0]?.animate([], move); if (!clock) return;
+    const count = () => {
+      const done = clock.effect.getComputedTiming().progress ?? 1;
+      to.numbers.forEach((b, i) => {
+        const goal = parseInt(b.end.replace(/\D/g, ''), 10);
+        b.firstChild.data = done >= 1 || !Number.isFinite(goal) || !Number.isFinite(before[i]) ? b.end : b.end.replace(/\d+/, Math.round(before[i] + (goal - before[i]) * done));
+      });
+      next.parentElement.ariaBusy = `${done < 1}`; // screen readers wait for the last number
+      if (done < 1 && !next.hidden) requestAnimationFrame(count); else for (const b of to.numbers) b.firstChild.data = b.end;
+    };
+    count();
+  };
   const choose = (o) => {
     options.forEach((x) => x.setAttribute('aria-selected', x === o));
     button.querySelector('.icon').replaceWith(o.querySelector('.icon').cloneNode(true));
     document.getElementById('game-name').textContent = o.dataset.name;
     document.querySelector('.game-text').textContent = o.dataset.text;
-    all('.races > div').forEach((x, n) => { x.hidden = n !== options.indexOf(o); });
+    showGame(options.indexOf(o));
     open(false, true);
   };
   button.addEventListener('click', () => open(list.hidden));
@@ -218,7 +246,7 @@ if (!calm) {
   const there = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) if (isIntersecting) { for (const el of target.matches('.race') ? all('.race-row', target) : [target]) el.classList.add('is-in'); there.unobserve(target); }
   }, { rootMargin: '0px 0px -28% 0px' });
-  all('.race-row').forEach((el, i) => { el.style.setProperty('--r', i); el.classList.add('waits'); });
+  for (const race of all('.race')) all('.race-row', race).forEach((el, i) => { el.style.setProperty('--r', i); el.classList.add('waits'); });
   for (const el of all('.idle > section')) { el.classList.add('waits'); there.observe(el); }
   for (const el of all('.race')) there.observe(el);
   // First measure everything, then change it: that keeps the start fast.
