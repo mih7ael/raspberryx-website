@@ -50,8 +50,24 @@ const solid = JSON.parse(read('src', 'brands.json'));
 const icon = (n, cls = '') => { if (!lines[n] && !solid[n]) throw new Error(`No icon ${n}`); return lines[n]
   ? `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${lines[n]}</svg>`
   : `<svg class="icon solid ${cls}" viewBox="${solid[n][0]}" aria-hidden="true"><path d="${solid[n][1]}"${solid[n][2] ? ` fill-rule="${solid[n][2]}"` : ''}/></svg>`; };
-const sizes = JSON.parse(read('src', 'videos.json'));
-const video = (name, label, small) => `<div class="app"><video muted loop playsinline controls preload="none" width="${sizes[name][0]}" height="${sizes[name][1]}" poster="/video/${name}.webp" aria-label="${esc(label)}">${small ? `<source src="/video/${name}-small.mp4" type="video/mp4" media="(max-width: 700px)">` : ''}<source src="/video/${name}.mp4" type="video/mp4"></video><button class="pause" type="button" hidden aria-label="Pause video"><svg class="icon solid i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="icon solid i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg></button></div>`;
+// A picture of an app, taken from the docs on GitHub: when the picture there changes, the website shows the new one by itself.
+// If it is gone, the page is built without it, so new docs never get stuck.
+const pictures = new Map(); // Only pictures that a page really shows are copied.
+const SHOT = { os: 'images/manager-start.webp', launcher: 'home.webp' };
+const shotUrl = (product) => `img/docs/${product === 'os' ? '' : `${product}/`}${SHOT[product].replace(/^images\//, '')}`;
+const hasShot = (product) => existsSync(join(docsDir(product), SHOT[product]));
+function webpSize(file) {
+  const b = readFileSync(file), kind = b.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  if (kind === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >>> 14) & 0x3fff) + 1]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
+function shot(product, label) {
+  if (!hasShot(product)) { console.warn(`No picture ${SHOT[product]} in the docs of ${product}`); return ''; }
+  const file = join(docsDir(product), SHOT[product]), [w, h] = webpSize(file);
+  pictures.set(shotUrl(product), file);
+  return `<div class="app"><img src="/${shotUrl(product)}" alt="${esc(label)}" width="${w}" height="${h}" fetchpriority="high"></div>`;
+}
 
 /* ---------- links ---------- */
 // Pages are written with links like /os/. For previews they become relative.
@@ -120,8 +136,8 @@ const software = (path, name, text, repo, version, download, system, extra) => (
 function facts(meta) {
   const list = [];
   if (meta.path === '') list.push(maker, { '@type': 'WebSite', '@id': `${SITE}#site`, name: 'Raspberry X', alternateName: ['Raspberry X OS', 'RX OS'], url: SITE, inLanguage: 'en', publisher: { '@id': `${SITE}#maker` } },
-    software('', 'Raspberry X OS', meta.description, 'raspberry-x-os', releases['raspberry-x-os'].version, 'https://github.com/mih7ael/raspberry-x-os/releases/latest', 'Windows 11', { alternateName: 'RX OS', softwareHelp: `${SITE}docs/os/`, screenshot: `${SITE}video/manager-tour.webp` }));
-  if (meta.path === 'launcher/') list.push(maker, software('launcher/', 'Raspberry X Launcher', meta.description, 'raspberry-x-launcher', releases['raspberry-x-launcher'].version, releases['raspberry-x-launcher'].setup, 'Windows 10, Windows 11', { softwareHelp: `${SITE}docs/launcher/`, screenshot: `${SITE}video/launcher-tour.webp` }));
+    software('', 'Raspberry X OS', meta.description, 'raspberry-x-os', releases['raspberry-x-os'].version, 'https://github.com/mih7ael/raspberry-x-os/releases/latest', 'Windows 11', { alternateName: 'RX OS', softwareHelp: `${SITE}docs/os/`, ...(hasShot('os') && { screenshot: `${SITE}${shotUrl('os')}` }) }));
+  if (meta.path === 'launcher/') list.push(maker, software('launcher/', 'Raspberry X Launcher', meta.description, 'raspberry-x-launcher', releases['raspberry-x-launcher'].version, releases['raspberry-x-launcher'].setup, 'Windows 10, Windows 11', { softwareHelp: `${SITE}docs/launcher/`, ...(hasShot('launcher') && { screenshot: `${SITE}${shotUrl('launcher')}` }) }));
   if (meta.docs && meta.path !== 'docs/') list.push({ '@type': 'BreadcrumbList', itemListElement: [['Raspberry X', SITE], ['Documentation', `${SITE}docs/`], [meta.crumb, `${SITE}${meta.path}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
   return list.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': list }).replaceAll('<', '\\u003c')}</script>` : '';
 }
@@ -147,7 +163,11 @@ function write(meta, content) {
   if (parts.length) fill['top-class'] = ' has-parts';
   if (content.includes('{{universe}}')) fill.universe = universeHtml(kinds, icon);
   if (content.includes('{{choose}}')) fill.choose = chooseHtml(osData, esc, icon);
-  if (content.includes('{{benchmark}}')) fill.benchmark = benchmarkHtml(JSON.parse(read('src', 'benchmark.json')), esc, icon, existsSync(join(docsDir('os'), 'benchmark.md')) ? '/docs/os/benchmark/' : '');
+  if (content.includes('{{benchmark}}')) {
+    const bench = JSON.parse(read('src', 'benchmark.json')), first = bench.games[0];
+    fill.benchmark = benchmarkHtml(bench, esc, icon, existsSync(join(docsDir('os'), 'benchmark.md')) ? '/docs/os/benchmark/' : '');
+    Object.assign(fill, { 'low-game': esc(first.name), 'low-ours': first.lows.raspberry['1% Low'], 'low-windows': first.lows.windows['1% Low'] });
+  }
   if (content.includes('{{questions}}')) fill.questions = JSON.parse(read('src', 'questions.json')).map((q, i) => `<div class="q"><input type="radio" name="faq" id="ask-${i}"${i ? '' : ' checked'}><label for="ask-${i}"><span class="plot"><svg aria-hidden="true"><use href="#plant"/></svg></span><span class="ask">${esc(q.question)}</span></label><div class="a"><p><b>${esc(q.short)}</b> ${esc(q.more)}${q.link ? ` <a href="${q.link[1]}">${esc(q.link[0])}</a>` : ''}</p></div></div>`).join('\n');
   if (content.includes('{{wallets}}')) fill.wallets = walletsHtml();
   if (meta.docs) { fill['top-search'] = searchBox; fill['top-class'] = ' top-docs'; }
@@ -155,7 +175,7 @@ function write(meta, content) {
   if (meta.nav) fill[`nav-${meta.nav}`] = meta.path === `${meta.nav}/` || meta.path === '' || meta.nav === 'faq' ? ' aria-current="page"' : ' aria-current="true"';
   let html = layout.replace('{{content}}', () => content);
   html = html.replace(/\{\{art:(\w+)\}\}/g, (_, n) => art(n)).replace(/\{\{icon:(\w+)(?:\|([\w-]+))?\}\}/g, (_, n, cls) => icon(n, cls))
-    .replace(/\{\{video:([^|}]+)\|([^|}]+)(\|small)?\}\}/g, (_, n, label, small) => video(n, label, small))
+    .replace(/\{\{shot:([^|}]+)\|([^|}]+)\}\}/g, (_, product, label) => shot(product, label))
     .replace(/\{\{([\w-]+)\}\}/g, (all, k) => { if (!(k in fill)) throw new Error(`Unknown part ${all}`); return fill[k]; });
   if (meta.hide) html = html.replace(/<link rel="canonical".*?>\n/, '').replace('content="max-image-preview:large"', 'content="noindex"');
   if (!relative && meta.path === '404.html') html = html.replaceAll('href="#', 'href="/404.html#').replace('href="/404.html#main"', 'href="#main"').replace('href="/404.html#top"', 'href="#top"');
@@ -167,14 +187,14 @@ function write(meta, content) {
 
 /* ---------- docs ---------- */
 const menu = [
-  ['Install Raspberry X OS', 'os', ['install/before-you-start', 'install/create-iso', 'install/install-windows', 'install/first-setup'], 'rocket', 'Make the USB stick, install Windows and finish the setup'],
+  ['Install Raspberry X OS', 'os', ['install/before-you-start', 'install/create-iso', 'install/install-windows', 'install/first-setup', 'install/install-on-this-pc'], 'rocket', 'Fresh from a USB stick, or on the Windows you have now'],
   ['Use the app', 'os', ['app/README', 'app/profiles', 'app/security', 'app/updates'], 'settings', 'What is on each page, profiles, security and updates'],
   ['Every change', 'os', ['catalog/tweaks', 'catalog/services', 'catalog/settings', 'catalog/apps'], 'list', 'All tweaks, services, settings and removed apps'],
   ['Help', 'os', ['faq', 'troubleshooting', 'building'], 'question', 'Common questions, and what to do when something fails'],
   ['Launcher', 'launcher', ['README', 'install', 'first-scan', 'profiles', 'quick-menu', 'fixes'], 'gamepad', 'Install the launcher, find your games and use profiles'],
 ];
 const pageIcon = {
-  'os/README': 'book', 'os/install/before-you-start': 'warning', 'os/install/create-iso': 'usb', 'os/install/install-windows': 'windows', 'os/install/first-setup': 'rocket',
+  'os/README': 'book', 'os/install/before-you-start': 'warning', 'os/install/create-iso': 'usb', 'os/install/install-windows': 'windows', 'os/install/first-setup': 'rocket', 'os/install/install-on-this-pc': 'monitor',
   'os/app/README': 'app', 'os/app/profiles': 'zap', 'os/app/security': 'shield', 'os/app/updates': 'refresh',
   'os/catalog/tweaks': 'tweaks', 'os/catalog/services': 'chip', 'os/catalog/settings': 'settings', 'os/catalog/apps': 'apps',
   'os/faq': 'question', 'os/troubleshooting': 'tool', 'os/building': 'code', 'os/benchmark': 'activity',
@@ -192,8 +212,6 @@ const byUrl = Object.fromEntries(docs.map((d) => [d.url, d]));
 const slugs = () => { const used = {}; return (text) => { const b = text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-'); const n = used[b] ??= 0; used[b]++; return n ? `${b}-${n}` : b; }; };
 const index = [];
 
-// Only pictures that a page really shows are copied.
-const pictures = new Map();
 function docHref(href, doc) {
   if (/^(https?:|#|mailto:)/.test(href)) return href;
   const [path, hash] = href.split('#');

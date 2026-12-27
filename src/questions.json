@@ -1,8 +1,12 @@
 [
   {
     "question": "Can I use it on the Windows I have now?",
-    "short": "Only to make the USB stick.",
-    "more": "The tweaks work on Raspberry X OS alone, because they are made for a fresh installation."
+    "short": "Yes, if it is Windows 11 Pro.",
+    "more": "Choose “Install on this PC” in the app. Your files and programs stay. A fresh install from the USB stick is still better.",
+    "link": [
+      "How it works",
+      "/docs/os/install/install-on-this-pc/"
+    ]
   },
   {
     "question": "Do my games still work?",

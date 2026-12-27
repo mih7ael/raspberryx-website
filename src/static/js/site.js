@@ -1,17 +1,15 @@
 // Shared by every page. The site also works without it.
 const all = (s, root = document) => [...root.querySelectorAll(s)];
 
-/* ---------- videos: run only while you can see them ---------- */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- slow PCs ---------- */
-// A weak PC, a saving mode, or a page that really runs slowly: then the decoration stands still, and videos wait for a click.
+// A weak PC, a saving mode, or a page that really runs slowly: then the decoration stands still.
 const page = document.documentElement;
 const lite = () => page.classList.contains('lite');
 function goLite() {
   if (lite()) return;
   page.classList.add('lite');
   try { sessionStorage.setItem('lite', '1'); } catch { /* no storage */ }
-  for (const box of all('.app')) if (!box.asked) { box.stopped = true; box.querySelector('video').pause(); show(box, true); }
 }
 addEventListener('slow-pc', goLite); // from the universe
 let wasLite = false;
@@ -27,38 +25,6 @@ else if (!calm) addEventListener('load', () => setTimeout(() => {
   };
   requestAnimationFrame(step);
 }, 1800));
-
-const seen = new IntersectionObserver((entries) => {
-  for (const { target: box, isIntersecting } of entries) {
-    const video = box.querySelector('video');
-    box.visible = isIntersecting;
-    if (isIntersecting && !box.stopped) play(box); else video.pause();
-  }
-}, { threshold: 0.2 });
-function play(box) {
-  const result = box.querySelector('video').play();
-  // A phone that saves power can refuse. Then the play button stays.
-  if (result) result.catch(() => { if (box.querySelector('video').paused && box.visible) show(box, true); });
-}
-function show(box, paused) {
-  box.classList.toggle('is-paused', paused);
-  box.querySelector('.pause').setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-}
-for (const box of all('.app')) {
-  const video = box.querySelector('video');
-  video.controls = false;
-  video.muted = true;
-  box.stopped = calm || lite();
-  show(box, box.stopped);
-  const button = box.querySelector('.pause');
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    box.stopped = !video.paused; box.asked = true;
-    show(box, box.stopped);
-    if (box.stopped) video.pause(); else play(box);
-  });
-  seen.observe(box);
-}
 
 /* ---------- menu on a phone: a tap next to it or Escape closes it ---------- */
 const menu = document.querySelector('.menu');

@@ -12,10 +12,10 @@
 <button class="btn btn-main on-phone" type="button" data-share="https://raspberryx.net/">{{icon:link}}<span>Send the link to my PC</span></button>
 <a class="btn btn-second" href="https://github.com/mih7ael/raspberry-x-os">{{icon:github|i-brand}}<span>Source Code</span></a>
 </div>
-<p class="muted small">The install deletes everything on the drive you choose. We do not activate Windows. <a href="/docs/os/install/before-you-start/">Read this before you start</a></p>
+<p class="muted small">Install it fresh from a USB stick, or on the Windows 11 Pro you have now. We do not activate Windows. <a href="#install">See both ways</a></p>
 <p class="muted small">Windows can show a warning, because the app is not signed. <a href="/docs/os/troubleshooting/#create-the-iso">See what to click</a></p>
 </div>
-{{video:manager-tour|A tour of Raspberry X Manager: home, profiles, tweaks, customization, system, network, apps, privacy, updates, creating an ISO and about|small}}
+{{shot:os|The start page of Raspberry X Manager with the two ways: create an ISO, or install on this PC}}
 </div>
 <div class="hero-end"></div>
 </section>
@@ -39,13 +39,23 @@
 {{universe}}
 </section>
 <section class="section" id="install"><div class="wrap">
-<div class="head"><h2>How to install</h2></div>
+<div class="head"><h2>Two ways to install</h2><p class="lead">Both use the same app with the same profiles, tweaks and settings.</p></div>
+<div class="two-ways">
+<section class="way best"><span class="tile">{{icon:usb}}</span><h3>Fresh install</h3><p class="tag">Recommended</p>
+<p>The app makes a USB stick, and you install Windows from it. The tweaks are made and tested for this way.</p>
+<ul><li>{{icon:check}}The cleanest Windows, nothing old is left</li><li>{{icon:warning}}Deletes everything on the drive you choose</li><li>{{icon:usb}}You need a USB stick with 16 GB or more</li></ul>
+<a class="btn btn-second btn-small" href="/docs/os/install/before-you-start/"><span>Read the full guide</span>{{icon:arrow|go}}</a></section>
+<section class="way"><span class="tile">{{icon:monitor}}</span><h3>Install on this PC</h3>
+<p>The app puts the tweaks on the Windows you have now. You need no USB stick.</p>
+<ul><li>{{icon:check}}Your files and programs stay</li><li>{{icon:warning}}Old programs and drivers stay too, and some can act differently. Back up first</li><li>{{icon:windows}}Only for Windows 11 Pro</li></ul>
+<a class="btn btn-second btn-small" href="/docs/os/install/install-on-this-pc/"><span>How it works</span>{{icon:arrow|go}}</a></section>
+</div>
+<h3 class="steps-title">The fresh install in three steps</h3>
 <ol class="steps">
-<li><span class="dot">{{icon:usb}}</span><h3>Make your USB stick</h3><div><p>Open Raspberry X Manager on the Windows you have now. It shows you how to get Windows 11 from Microsoft, asks a few questions and writes the stick.</p><p>This changes nothing on your PC.</p></div></li>
-<li><span class="dot">{{icon:windows}}</span><h3>Install Windows</h3><div><p>Back up your files. Start the PC from the stick and choose the drive for Windows. Everything on that drive is deleted.</p></div></li>
-<li><span class="dot">{{icon:rocket}}</span><h3>Let the first setup finish</h3><div><p>The app opens by itself. It installs the Windows updates, suggests a profile for your PC and applies the tweaks. After a restart your PC is ready.</p></div></li>
+<li><span class="dot">{{icon:usb}}</span><h4>Make your USB stick</h4><div><p>Open Raspberry X Manager on the Windows you have now. It shows you how to get Windows 11 from Microsoft, asks a few questions and writes the stick.</p><p>This changes nothing on your PC.</p></div></li>
+<li><span class="dot">{{icon:windows}}</span><h4>Install Windows</h4><div><p>Back up your files. Start the PC from the stick and choose the drive for Windows. Everything on that drive is deleted.</p></div></li>
+<li><span class="dot">{{icon:rocket}}</span><h4>Let the first setup finish</h4><div><p>The app opens by itself. It installs the Windows updates, suggests a profile for your PC and applies the tweaks. After a restart your PC is ready.</p></div></li>
 </ol>
-<div class="row" style="margin-top:32px"><a class="btn btn-second" href="https://youtu.be/3MSkb7v6pfs"><span>Watch the video</span>{{icon:playBalls|go}}</a><a class="btn btn-second" href="/docs/os/install/before-you-start/"><span>Read the full guide</span>{{icon:arrow|go}}</a></div>
 </div></section>
 
 <section class="get" id="profiles">
@@ -62,7 +72,7 @@
 
 <section class="section" id="benchmark"><div class="wrap">
 <div class="head mid"><h2>Benchmark</h2>
-<p class="lead">RX OS against Normal Windows, tested by us on a real PC.</p></div>
+<p class="lead">In the slowest moments, RX OS kept {{low-ours}} FPS in {{low-game}}. Normal Windows had {{low-windows}}. We tested both on the same PC.</p></div>
 {{benchmark}}
 </div></section>
 <section class="section"><div class="wrap opened">

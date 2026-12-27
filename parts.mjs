@@ -108,10 +108,10 @@ const n1 = (v) => +v.toFixed(1);
 const SOON = 'Soon';
 const WHO = [['raspberry', 'RX OS', 'ours-is'], ['windows', 'Normal Windows', 'win-is']];
 
-// The bars of one game: average FPS and the lows, always RX OS above Normal Windows. All bars use the same scale.
+// The bars of one game: the lows first, because they show the drops, then the average. Always RX OS above Normal Windows. All bars use the same scale.
 function bars(g, esc) {
   const isEst = (k) => !!g.estimated?.includes(k), names = [...new Set(WHO.flatMap(([k]) => Object.keys(g.lows?.[k] ?? {})))];
-  const rows = [['Average', { raspberry: g.raspberry, windows: g.windows }], ...names.map((n) => [n, { raspberry: g.lows?.raspberry?.[n] ?? null, windows: g.lows?.windows?.[n] ?? null }])];
+  const rows = [...names.map((n) => [n, { raspberry: g.lows?.raspberry?.[n] ?? null, windows: g.lows?.windows?.[n] ?? null }]), ['Average', { raspberry: g.raspberry, windows: g.windows }]];
   const max = Math.ceil((Math.max(...rows.flatMap(([, v]) => [v.raspberry ?? 0, v.windows ?? 0])) * 1.02) / 100) * 100;
   const more = (v) => { if (v.raspberry === null || !v.windows) return ''; const p = Math.round((v.raspberry / v.windows - 1) * 100); return `<p class="gain"><b>${g.estimated?.length ? '~' : ''}${Math.abs(p)}%</b><span>${p < 0 ? 'less' : 'more'} FPS</span></p>`; };
   const bar = (v, [k, name, cls]) => `<div class="bar ${cls}"><span class="vh">${name}: </span>${v[k] === null ? '' : `<i style="--v:${n1((v[k] / max) * 100)}%"></i>`}<b>${v[k] === null ? SOON : `${isEst(k) ? '~' : ''}${v[k]}`}<span class="vh"> FPS</span></b></div>`;
@@ -161,7 +161,7 @@ ${chooser}
 <p class="game-text">${esc(first.text)}</p></div>
 <ul class="keys"><li class="ours-is">RX OS</li><li class="win-is">Normal Windows</li></ul></div>
 <div class="races" aria-live="polite">${games.map((g, i) => `<div data-game="${i}"${i ? ' hidden' : ''}>${bars(g, esc)}</div>`).join('')}</div>
-<p class="fps-note">${bench.result ? `<b>${esc(bench.result)}</b> Its FPS dropped less. ` : ''}The Lows are the slowest moments of the game. Higher Lows mean fewer drops.${est ? ' Numbers with ~ are estimated.' : ''}</p></div>
+<p class="fps-note">${bench.result ? `<b>${esc(bench.result)}</b> Its FPS dropped less. ` : ''}The 1% Low is the most important number here: it shows the slowest moments of the game. A higher Low means fewer drops, and you feel that more than a higher average.${est ? ' Numbers with ~ are estimated.' : ''}</p></div>
 <div class="idle">
 ${card('ram-part', 'RAM after the start', ram, ' GB', slide, `More memory stays free for your games. This PC has ${ram.size} GB.`)}
 ${card('cpu-part rest', 'CPU while you do nothing', cpu, '%', gears, `One gear is 1% of the processor. ${Array.isArray(cpu.windows) ? 'On Normal Windows it goes up and down all the time, on' : 'On'} RX OS it can rest.`)}

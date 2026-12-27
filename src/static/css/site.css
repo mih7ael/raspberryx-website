@@ -30,7 +30,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
 h1 { font-size: clamp(34px, 5.6vw, 72px); letter-spacing: -0.028em; line-height: 1.04; }
 h2 { font-size: clamp(28px, 3.6vw, 46px); letter-spacing: -0.022em; }
 h3 { font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -0.01em; }
-img, svg, video { display: block; max-width: 100%; }
+img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
 a:hover { text-decoration-color: currentColor; }
 /* Links in a text: a thin line, and a bright line that runs over it from left to right and leaves to the right. */
@@ -159,11 +159,7 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
 
 /* The app in motion */
 .app { position: relative; border: 1px solid var(--border-strong); border-radius: var(--r-xl); overflow: hidden; background: #050304; }
-.app video { width: 100%; height: auto; }
-.pause { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: var(--r-lg); border: 1px solid var(--border-strong); background: rgb(19 15 16 / 0.88); color: var(--text); cursor: pointer; opacity: 0.75; transition: opacity var(--fast) var(--ease); }
-.pause:hover, .pause:focus-visible, .is-paused .pause { opacity: 1; }
-.pause .i-play, .is-paused .pause .i-pause { display: none; }
-.is-paused .pause .i-play { display: block; }
+.app img { width: 100%; height: auto; }
 
 /* On a phone the download is of no use, so the button sends the link to the PC. */
 .on-phone { display: none; }
@@ -216,13 +212,6 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
 .hero-end { height: clamp(56px, 8vw, 110px); }
 
 /* ---------- feature with a clip ---------- */
-.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.feature + .feature { margin-top: clamp(64px, 8vw, 112px); }
-.feature:nth-of-type(even) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
-.feature:nth-of-type(even) .app { order: -1; }
-.feature .txt { display: grid; gap: 14px; justify-items: start; }
-.feature h2 { font-size: clamp(26px, 2.9vw, 38px); }
-.feature p { color: var(--text-2); }
 .keys { display: grid; gap: 10px; }
 .keys li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: start; justify-items: start; color: var(--text-2); }
 
@@ -232,8 +221,6 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 900px) {
-  .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .feature:nth-of-type(even) .app { order: 0; }
 }
 @media (max-width: 620px) {
   body { font-size: 16.5px; }
@@ -244,7 +231,6 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
   .top .home img { height: 23px; }
   .hero-text .btn { width: 100%; }
   .hero-text .row { width: 100%; }
-  .pause { right: 8px; bottom: 8px; }
 }
 @media (max-width: 860px) {
   .top .names-row { display: none; }
@@ -292,7 +278,6 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
 }
 @media (max-width: 620px) { .scene { width: 900px; } .foot-links { gap: 0 22px; } }
 /* On a phone the clip leaves out the side menu of the app, so the rest is bigger. */
-@media (max-width: 620px) { .app video { aspect-ratio: 1.36; object-fit: cover; object-position: 100% 0; } .app video[poster*="manager"] { aspect-ratio: 1.29; } }
 /* Slow PCs: the hills stand still. */
 .lite .scene * { animation: none !important; } .lite .drops { display: none; }
 /* With the menu button there is no second row: the parts of the page are in the menu. */

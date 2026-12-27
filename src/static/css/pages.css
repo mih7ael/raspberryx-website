@@ -375,7 +375,7 @@
 .dot { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border: 2px solid var(--accent); border-radius: 50%; background: rgb(var(--accent-rgb) / 0.1); }
 .dot .icon { width: 32px; height: 32px; }
 .dot::after { content: counter(s); position: absolute; right: -4px; top: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-sizing: content-box; font: 700 14px/1 var(--font); }
-.steps h3 { margin: 22px 0 10px; }
+.steps h4 { margin: 22px 0 10px; }
 .steps p { color: var(--text-2); }
 .steps p + p { margin-top: 10px; }
 
@@ -539,7 +539,7 @@ kbd { display: inline-block; min-width: 1.9em; padding: 1px 7px; text-align: cen
   .steps > li:not(:last-child)::before { top: 72px; left: 29px; right: auto; bottom: 12px; width: 2px; height: auto; background: linear-gradient(var(--accent), rgb(var(--accent-rgb) / 0.25)); transform-origin: 50% 0; }
   .js .steps > li.rise:not(.is-in)::before { transform: scaleY(0); }
   .dot::after { width: 20px; height: 20px; right: -9px; top: -7px; font-size: 12px; }
-  .steps h3 { margin: 8px 0 4px; }
+  .steps h4 { margin: 8px 0 4px; }
   .stores ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stores li { min-height: 100px; padding: 14px 6px; font-size: 14px; }
   .stores li .icon { width: 27px; height: 27px; }
@@ -636,3 +636,22 @@ kbd { display: inline-block; min-width: 1.9em; padding: 1px 7px; text-align: cen
 .policy p + p { margin-top: 14px; }
 .policy p:not(.lead, .muted) { color: var(--text-2); }
 .policy a { color: var(--text); }
+
+/* ---------- two ways to install ---------- */
+.two-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.way { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr auto; gap: 14px 16px; align-items: center; justify-items: start; padding: clamp(22px, 2.6vw, 34px); border: 1px solid var(--border-strong); border-radius: var(--r-xl); background: #0b0608; }
+.way > :not(.tile, h3, .tag) { grid-column: 1 / -1; }
+.way.best { grid-template-columns: auto auto 1fr; border-color: rgb(var(--accent-rgb) / 0.65); }
+.way .tag { padding: 5px 12px; border-radius: 99px; background: rgb(var(--accent-rgb) / 0.2); color: #ff9aae; font-size: 14.5px; line-height: 1.3; }
+.way > p:not(.tag) { color: var(--text-2); }
+.way ul { display: grid; gap: 10px; align-self: start; margin: 0; padding: 0; list-style: none; }
+.way li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+.way li .icon { width: 20px; height: 20px; margin-top: 3px; color: var(--accent-text, #ff5a78); }
+.steps-title { margin: clamp(48px, 6vw, 80px) 0 clamp(24px, 3vw, 36px); }
+/* ---------- three things the launcher does ---------- */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 60px); }
+.trio section { display: grid; align-content: start; justify-items: start; gap: 14px; }
+.trio h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.trio p { color: var(--text-2); }
+@media (max-width: 860px) { .two-ways, .trio { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .way.best { grid-template-columns: auto 1fr; } .way .tag { grid-column: 1 / -1; } }
