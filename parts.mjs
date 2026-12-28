@@ -137,10 +137,12 @@ function gears(cpu) {
   const shape = Array.from({ length: teeth }, (_, i) => [[-0.3, r], [-0.17, R], [0.17, R], [0.3, r]].map(([o, q]) => { const t = ((i + o) * 2 * Math.PI) / teeth; return `${n1(q * Math.cos(t))} ${n1(q * Math.sin(t))}`; }).join('L')).join('L');
   const wheels = Array.from({ length: n }, (_, i) => { const x = 48 + i * 40, y = i % 2 ? 117 : 153; return `<g transform="translate(${x} ${y})"${i >= low ? ' opacity=".38"' : ''}><g class="gear${i % 2 ? ' back' : ''}"><path d="M${shape}zM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0z" fill-rule="evenodd" transform="rotate(${i % 2 ? 18 : 0})"/></g></g>`; }).join('');
   const rows = [[4, 0], [5, 1], [6, 2], [5, 3], [4, 4], [3, 5], [1, 6]], balls = rows.map(([c, k]) => Array.from({ length: c }, (_, i) => `<circle cx="${n1((i - (c - 1) / 2) * 15)}" cy="${n1(-81 + k * 12.4)}" r="9.6"/>`).join('')).join('');
-  const nap = cpu.raspberry < 1;
+  const nap = [cpu.raspberry].flat()[0] < 1;
+  // More than 5 gears get smaller, so they do not touch the raspberry.
+  const size = n > 5 ? n1(2400 / (n * 40 + 22)) / 10 : 1;
   return `<svg class="work" viewBox="0 0 420 210" aria-hidden="true"><defs><radialGradient id="nap-ball" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#ff6a82"/><stop offset=".5" stop-color="#da1340"/><stop offset="1" stop-color="#7d0a27"/></radialGradient></defs>
-<path class="ground" d="M14 182H${n * 40 + 42}M250 182H406"/>${wheels}
-${nap ? `<g transform="translate(318 178)"><g class="nap"><g fill="url(#nap-ball)">${balls}</g><path d="M0 -86C-12 -103 -29 -101 -38 -92C-27 -88 -20 -80 -4 -81C-13 -76 -14 -70 -12 -65C-3 -67 1 -74 1 -81C4 -73 10 -67 18 -66C18 -73 13 -78 6 -81C20 -79 29 -84 36 -94C24 -101 10 -101 0 -86z" fill="#5f8a4e"/><path class="shut" d="M-22 -44q6.5 6 13 0M9 -44q6.5 6 13 0M-4 -31q4 3.5 8 0"/></g></g><g class="zzz"><text x="362" y="92">z</text><text x="376" y="68">z</text><text x="392" y="40">z</text></g>` : `<g class="ours-gear">${Array.from({ length: Math.round(cpu.raspberry) }, (_, i) => `<g transform="translate(${278 + i * 40} ${i % 2 ? 117 : 153})"><path d="M${shape}zM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0z" fill-rule="evenodd"/></g>`).join('')}</g>`}</svg>`;
+<path class="ground" d="M14 182H${n1(Math.min(n * 40 + 42, 254))}M270 182H398"/>${size < 1 ? `<g transform="translate(6 ${n1(182 * (1 - size))}) scale(${size})">${wheels}</g>` : wheels}
+${nap ? `<g transform="translate(334 178)"><g class="nap"><g fill="url(#nap-ball)">${balls}</g><path d="M0 -86C-12 -103 -29 -101 -38 -92C-27 -88 -20 -80 -4 -81C-13 -76 -14 -70 -12 -65C-3 -67 1 -74 1 -81C4 -73 10 -67 18 -66C18 -73 13 -78 6 -81C20 -79 29 -84 36 -94C24 -101 10 -101 0 -86z" fill="#5f8a4e"/><path class="shut" d="M-22 -44q6.5 6 13 0M9 -44q6.5 6 13 0M-4 -31q4 3.5 8 0"/></g></g><g class="zzz"><text x="376" y="92">z</text><text x="389" y="68">z</text><text x="402" y="40">z</text></g>` : `<g class="ours-gear">${Array.from({ length: Math.round([cpu.raspberry].flat().at(-1)) }, (_, i) => `<g transform="translate(${278 + i * 40} ${i % 2 ? 117 : 153})"><path d="M${shape}zM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0z" fill-rule="evenodd"/></g>`).join('')}</g>`}</svg>`;
 }
 
 // more: the page of the docs with the whole test, only when it exists.
@@ -164,7 +166,7 @@ ${chooser}
 <p class="fps-note">${bench.result ? `<b>${esc(bench.result)}</b> Its FPS dropped less. ` : ''}The 1% Low is the most important number here: it shows the slowest moments of the game. A higher Low means fewer drops, and you feel that more than a higher average.${est ? ' Numbers with ~ are estimated.' : ''}</p></div>
 <div class="idle">
 ${card('ram-part', 'RAM after the start', ram, ' GB', slide, `More memory stays free for your games. This PC has ${ram.size} GB.`)}
-${card('cpu-part rest', 'CPU while you do nothing', cpu, '%', gears, `One gear is 1% of the processor. ${Array.isArray(cpu.windows) ? 'On Normal Windows it goes up and down all the time, on' : 'On'} RX OS it can rest.`)}
+${card('cpu-part rest', 'CPU while you do nothing', cpu, '%', gears, `One gear is 1% of the processor. ${Array.isArray(cpu.raspberry) ? 'It goes up and down on both, but RX OS needs less.' : `${Array.isArray(cpu.windows) ? 'On Normal Windows it goes up and down all the time, on' : 'On'} RX OS it can rest.`}`)}
 </div>
 <p class="lab-note"><b>${esc(bench.note)}</b> ${esc(bench.pc)}.${[...games, ram, cpu].some((x) => x.raspberry === null) ? ' More tests of RX OS come next.' : ''}${bench.method ? `<br>${esc(bench.method)}` : ''}</p>${more ? `<p class="mid lab-more"><a class="btn btn-second" href="${more}"><span>See the full Benchmark</span>${icon('arrow', 'go')}</a></p>` : ''}</div>`;
 };

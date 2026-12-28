@@ -49,7 +49,7 @@
     ]
   },
   "cpu": {
-    "windows": [1, 4],
-    "raspberry": 0
+    "windows": [4, 8],
+    "raspberry": [0, 2]
   }
 }
