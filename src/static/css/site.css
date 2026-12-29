@@ -167,15 +167,17 @@ body .foot-links a:not([class]):is(:hover, :focus-visible) { background-position
 
 /* ---------- first screens ---------- */
 .hero { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(28px, 5vh, 56px); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: radial-gradient(75% 85% at 100% 0%, rgb(var(--accent-rgb) / 0.2), transparent 72%), radial-gradient(65% 75% at 0% 100%, rgb(var(--accent-rgb) / 0.16), transparent 72%); mask-image: linear-gradient(#000 80%, transparent); }
-.scene { position: absolute; z-index: -2; left: 50%; bottom: 0; width: max(100%, 1300px); aspect-ratio: 1920 / 1200; transform: translateX(-50%); overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 80%, transparent); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: radial-gradient(75% 85% at 100% 0%, rgb(var(--accent-rgb) / 0.2), transparent 72%), radial-gradient(65% 75% at 0% 100%, rgb(var(--accent-rgb) / 0.16), transparent 72%); }
+.scene { position: absolute; z-index: -2; left: 50%; bottom: 0; width: max(100%, 1300px); aspect-ratio: 1920 / 1200; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+/* The bottom fades out with a color on top. A mask looks the same, but it is drawn new in every picture, and that made scrolling slow. */
+.scene::after { content: ""; position: absolute; inset: auto 0 0; height: 20%; background: linear-gradient(rgb(2 1 2 / 0), var(--bg)); }
 .scene img { position: absolute; max-width: none; }
 .scene .hill { left: 0; bottom: 0; width: 100%; height: auto; }
 .scene .leaf { width: 7.4%; height: auto; transform-origin: 54% 98%; }
 .scene .l1 { left: 86.6%; top: 12.9%; }
 .scene .l2 { left: 3.9%; top: 26.2%; }
 .rise-glow { position: absolute; left: 50%; bottom: -30%; width: 70%; aspect-ratio: 1.5; margin-left: -35%; background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.42), transparent); }
-@media (min-width: 2000px) { .scene { mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); } }
+@media (min-width: 2000px) { .scene { mask-image: linear-gradient(transparent, #000 20%); } }
 /* When the page opens, the hills grow out of the ground, the ones in the back first. */
 @media (prefers-reduced-motion: no-preference) {
   .scene .hill { transform-origin: 50% 100%; animation: grow 1500ms var(--ease-out) both; }

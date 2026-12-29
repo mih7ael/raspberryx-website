@@ -16,6 +16,10 @@ let wasLite = false;
 try { wasLite = sessionStorage.getItem('lite') === '1'; } catch { /* no storage */ }
 if (wasLite || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData) page.classList.add('lite');
 else if (!calm) addEventListener('load', () => setTimeout(() => {
+  // The browser draws without the graphics card: then every moving part costs a lot.
+  const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+  if (!gl) { goLite(); return; }
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
   // Measures 70 pictures. The one in the middle counts, so a single hiccup does not matter.
   const gaps = []; let last = 0;
   const step = (now) => {
@@ -24,7 +28,18 @@ else if (!calm) addEventListener('load', () => setTimeout(() => {
     if (gaps.length < 70) requestAnimationFrame(step); else if (gaps.sort((a, b) => a - b)[35] > 30) goLite();
   };
   requestAnimationFrame(step);
-}, 1800));
+  // The same while you scroll, because that is the hardest part.
+  let busy = false, before = 0, until = 0;
+  const pace = [];
+  const look = (now) => {
+    if (before) pace.push(now - before);
+    before = now;
+    if (pace.length >= 60) { if (pace.sort((a, b) => a - b)[30] > 24) goLite(); removeEventListener('scroll', scrolls); return; }
+    if (now < until) requestAnimationFrame(look); else { busy = false; before = 0; }
+  };
+  const scrolls = () => { until = performance.now() + 120; if (!busy) { busy = true; requestAnimationFrame(look); } };
+  addEventListener('scroll', scrolls, { passive: true });
+}, 2400));
 
 /* ---------- menu on a phone: a tap next to it or Escape closes it ---------- */
 const menu = document.querySelector('.menu');

@@ -416,6 +416,7 @@
 .stores li { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 118px; padding: 18px 8px; border: 1px solid var(--border); border-radius: var(--r-xl); background: rgb(19 15 16 / 0.7); font-weight: 600; font-size: 15.5px; line-height: 1.3; }
 .stores li .icon { width: 32px; height: 32px; }
 .stores .own { border-style: dashed; border-color: var(--border-strong); color: var(--text-2); }
+.hero.launcher::before { mask-image: linear-gradient(#000 80%, transparent); } .hero.launcher .scene::after { content: none; }
 .hero.launcher .scene { top: 0; bottom: auto; height: 1060px; width: 100%; aspect-ratio: auto; opacity: 0.72; mask-image: linear-gradient(#000 60%, transparent); }
 .beams img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (prefers-reduced-motion: no-preference) {
