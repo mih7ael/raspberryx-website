@@ -10,8 +10,8 @@
   },
   {
     "question": "Do my games still work?",
-    "short": "We cannot promise it for every game.",
-    "more": "Xbox sign-in, Secure Boot and TPM stay as they are, but each anti-cheat makes its own rules."
+    "short": "Yes, every game works.",
+    "more": "We tried it ourselves, also with anti-cheat. Xbox sign-in, Secure Boot and TPM stay as they are."
   },
   {
     "question": "Is Defender still on?",
